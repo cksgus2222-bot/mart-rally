@@ -1,26 +1,31 @@
-<!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="theme-color" content="#1b1b1b">
-    <link rel="manifest" href="manifest.webmanifest">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="마트 대소동">
-    <link rel="apple-touch-icon" href="icon.png">
-    <title>마트 대소동! 카트 레이싱</title>
-    <meta name="description" content="거대한 마트를 쥐만 한 카트로 질주! 여사님이 되어 직원들의 공격을 피해 1등으로 골인하세요.">
-    <meta property="og:title" content="마트 대소동! 카트 레이싱">
-    <meta property="og:description" content="거대한 마트를 쥐만 한 카트로 질주! 휴대폰은 가로로 돌려서 플레이하세요.">
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <!-- In-app browsers (Instagram, KakaoTalk, Facebook...) block fullscreen and are short on memory:
-         bounce to the real browser where possible, otherwise explain how to get there. -->
-    <div id="inapp" style="display:none;position:fixed;inset:0;z-index:99;background:#1b1b1b;color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:28px;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center;gap:14px">
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마트 대소동! | 장바구니 카트 레이싱</title>
+<meta name="theme-color" content="#062c39">
+<meta name="description" content="갈치 검을 든 직원이 쫓아온다! 거대한 마트에서 드리프트로 다섯 코스를 정복하세요.">
+<meta property="og:title" content="마트 대소동! | 장바구니 카트 레이싱">
+<meta property="og:description" content="피자 한 판으로 공격을 막고, 사과 폭탄으로 역전! 설치 없이 바로 플레이하세요.">
+<meta property="og:url" content="https://cksgus2222-bot.github.io/mart-rally/"><meta property="og:image" content="https://cksgus2222-bot.github.io/mart-rally/banner.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}html,body{height:100%;background:#052631;margin:0;font:700 16px system-ui,sans-serif;color:#fff;overflow:hidden;overscroll-behavior:none}
+main{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{width:100%;height:100%;display:block;outline:0;touch-action:none}
+#loading{position:absolute;inset:0;background:#052631 url(banner.jpg) center/cover no-repeat;display:flex;align-items:flex-end}
+#loading[hidden]{display:none}
+footer{width:100%;padding:5vh 5vw 3vh;background:linear-gradient(transparent,#041e2eee 53%);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:clamp(13px,1.75vw,20px)}
+progress{width:100%;height:10px;accent-color:#ffca29}
+button{cursor:pointer;background:#ffca29;color:#062631;font-weight:bold;border:none;border-radius:2rem;padding:.65em 1em}
+nav{position:absolute;bottom:3%;right:3%;z-index:1;font-size:clamp(12px,1.4vw,18px);display:flex;gap:8px;align-items:center}
+nav[hidden]{display:none}nav a{color:#fff;background:#052631e6;text-decoration:none;border-radius:24px;padding:.6em .9em}
+#share{font:inherit;box-shadow:0 3px 0 #813911}
+@media(orientation:portrait){#loading{background-position:68% center}nav{bottom:18%}footer{background:#062631e8;padding:18px}}
+</style></head><body>
+<div id="inapp" style="display:none;position:fixed;inset:0;z-index:99;background:#1b1b1b;color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:28px;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center;gap:14px">
       <img src="icon.png" alt="" style="width:96px;height:96px;border-radius:22px">
       <h2 style="margin:4px 0;font-size:22px;color:#ffc20e">마트 대소동! 카트 레이싱</h2>
       <p id="inapp-msg" style="margin:0;font-size:15px;line-height:1.6;max-width:420px"></p>
@@ -47,256 +52,53 @@
         document.getElementById("inapp-stay").onclick = function () { box.style.display = "none"; };
       })();
     </script>
-
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">MartRally</div>
-      </div>
-    </div>
-    <script>
-      var canvas = document.querySelector("#unity-canvas");
-
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
-      var config = {
-        arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "cksgu",
-        productName: "MartRally",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && !location.search.includes("touch"))
-        history.replaceState(null, "", location.pathname + "?touch");
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes, viewport-fit=cover, viewport-fit=cover, viewport-fit=cover, viewport-fit=cover';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        document.querySelector("#unity-container").className = "unity-mobile"; // desktop: fill the window
-        canvas.className = "unity-mobile";
-      }
-
-      if (navigator.maxTouchPoints > 0) {
-        var goFull = function () {
-          var el = document.documentElement;
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
-          var req = el.requestFullscreen || el.webkitRequestFullscreen;
-          if (!req) return;
-          Promise.resolve(req.call(el, { navigationUI: "hide" })).then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-          }).catch(function () {});
-        };
-        document.addEventListener("pointerup", goFull, true);
-        document.addEventListener("touchend", goFull, true);
-      }
-      if (navigator.maxTouchPoints > 0) {
-        var goFull = function () {
-          var el = document.documentElement;
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
-          var req = el.requestFullscreen || el.webkitRequestFullscreen;
-          if (!req) return;
-          Promise.resolve(req.call(el, { navigationUI: "hide" })).then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-          }).catch(function () {});
-        };
-        document.addEventListener("pointerup", goFull, true);
-        document.addEventListener("touchend", goFull, true);
-      }
-      if (navigator.maxTouchPoints > 0) {
-        var goFull = function () {
-          var el = document.documentElement;
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
-          var req = el.requestFullscreen || el.webkitRequestFullscreen;
-          if (!req) return;
-          Promise.resolve(req.call(el, { navigationUI: "hide" })).then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-          }).catch(function () {});
-        };
-        document.addEventListener("pointerup", goFull, true);
-        document.addEventListener("touchend", goFull, true);
-      }
-      if (navigator.maxTouchPoints > 0) {
-        var goFull = function () {
-          var el = document.documentElement;
-          if (document.fullscreenElement || document.webkitFullscreenElement) return;
-          var req = el.requestFullscreen || el.webkitRequestFullscreen;
-          if (!req) return;
-          Promise.resolve(req.call(el, { navigationUI: "hide" })).then(function () {
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
-          }).catch(function () {});
-        };
-        document.addEventListener("pointerup", goFull, true);
-        document.addEventListener("touchend", goFull, true);
-      }
-      document.querySelector("#unity-loading-bar").style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                (function () {
-                  var M = unityInstance.Module, maxDpr = Math.min(window.devicePixelRatio || 1, 2), dpr = maxDpr, frames = 0, last = performance.now();
-                  M.devicePixelRatio = dpr;
-                  function tick(now) {
-                    frames++;
-                    if (now - last > 2500) {
-                      var fps = frames * 1000 / (now - last); frames = 0; last = now;
-                      if (fps < 30 && dpr > 1) dpr = Math.max(1, dpr - 0.25);
-                      else if (fps > 55 && dpr < maxDpr) dpr = Math.min(maxDpr, dpr + 0.25);
-                      M.devicePixelRatio = dpr;
-                    }
-                    requestAnimationFrame(tick);
-                  }
-                  requestAnimationFrame(tick);
-                })();
-                (function () {
-                  var M = unityInstance.Module, maxDpr = Math.min(window.devicePixelRatio || 1, 2), dpr = maxDpr, frames = 0, last = performance.now();
-                  M.devicePixelRatio = dpr;
-                  function tick(now) {
-                    frames++;
-                    if (now - last > 2500) {
-                      var fps = frames * 1000 / (now - last); frames = 0; last = now;
-                      if (fps < 30 && dpr > 1) dpr = Math.max(1, dpr - 0.25);
-                      else if (fps > 55 && dpr < maxDpr) dpr = Math.min(maxDpr, dpr + 0.25);
-                      M.devicePixelRatio = dpr;
-                    }
-                    requestAnimationFrame(tick);
-                  }
-                  requestAnimationFrame(tick);
-                })();
-                (function () {
-                  var M = unityInstance.Module, maxDpr = Math.min(window.devicePixelRatio || 1, 2), dpr = maxDpr, frames = 0, last = performance.now();
-                  M.devicePixelRatio = dpr;
-                  function tick(now) {
-                    frames++;
-                    if (now - last > 2500) {
-                      var fps = frames * 1000 / (now - last); frames = 0; last = now;
-                      if (fps < 30 && dpr > 1) dpr = Math.max(1, dpr - 0.25);
-                      else if (fps > 55 && dpr < maxDpr) dpr = Math.min(maxDpr, dpr + 0.25);
-                      M.devicePixelRatio = dpr;
-                    }
-                    requestAnimationFrame(tick);
-                  }
-                  requestAnimationFrame(tick);
-                })();
-                (function () {
-                  var M = unityInstance.Module, maxDpr = Math.min(window.devicePixelRatio || 1, 2), dpr = maxDpr, frames = 0, last = performance.now();
-                  M.devicePixelRatio = dpr;
-                  function tick(now) {
-                    frames++;
-                    if (now - last > 2500) {
-                      var fps = frames * 1000 / (now - last); frames = 0; last = now;
-                      if (fps < 30 && dpr > 1) dpr = Math.max(1, dpr - 0.25);
-                      else if (fps > 55 && dpr < maxDpr) dpr = Math.min(maxDpr, dpr + 0.25);
-                      M.devicePixelRatio = dpr;
-                    }
-                    requestAnimationFrame(tick);
-                  }
-                  requestAnimationFrame(tick);
-                })();
-                (function () {
-                  var M = unityInstance.Module, maxDpr = Math.min(window.devicePixelRatio || 1, 2), dpr = maxDpr, frames = 0, last = performance.now();
-                  M.devicePixelRatio = dpr;
-                  function tick(now) {
-                    frames++;
-                    if (now - last > 2500) {
-                      var fps = frames * 1000 / (now - last); frames = 0; last = now;
-                      if (fps < 30 && dpr > 1) dpr = Math.max(1, dpr - 0.25);
-                      else if (fps > 55 && dpr < maxDpr) dpr = Math.min(maxDpr, dpr + 0.25);
-                      M.devicePixelRatio = dpr;
-                    }
-                    requestAnimationFrame(tick);
-                  }
-                  requestAnimationFrame(tick);
-                })();
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
-</html>
+<main><canvas id="game" tabindex="0" aria-label="마트 대소동 레이스"></canvas>
+<div id="loading"><footer><span id="status" role="status">카트를 준비하고 있어요</span><button id="retry" hidden>다시 열기</button><progress max="1" value="0"></progress></footer></div>
+<nav hidden><a href="privacy.html" target="_blank" rel="noopener">개인정보</a><a href="rally.mp4" target="_blank" rel="noopener">15초 영상</a><button id="share">링크 공유</button></nav></main>
+<script>
+const el=id=>document.getElementById(id),canvas=el('game'),loader=el('loading'),bar=document.querySelector('progress');
+const mobile=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||location.search.includes('touch');
+if(mobile && !location.search.includes('touch')){let u=new URL(location.href);u.searchParams.set('touch','1');history.replaceState(null,'',u)}
+el('retry').onclick=()=>location.reload();
+function fail(e){console.error(e);loader.hidden=false;bar.hidden=true;el('retry').hidden=false;el('status').textContent='게임을 열 수 없어요. Chrome 또는 Safari에서 다시 열어 주세요.'}
+el('share').onclick=async()=>{
+ const url='https://cksgus2222-bot.github.io/mart-rally/';
+ try{if(navigator.share) await navigator.share({title:'마트 대소동!',text:'장바구니로 계산대까지, 먼저 1등 하는 사람이 승리!',url});
+ else{await navigator.clipboard.writeText(url);el('share').textContent='복사 완료';setTimeout(()=>el('share').textContent='링크 공유',1800)}}
+ catch(e){if(e.name!=='AbortError') prompt('이 주소를 공유하세요',url)}
+};
+canvas.addEventListener('webglcontextlost',()=>fail('WebGL context lost'));
+canvas.addEventListener('pointerdown',()=>{
+ document.querySelector('nav').hidden=true;
+ if(mobile && document.documentElement.requestFullscreen)
+ document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
+},{once:true});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('nav').hidden=true});
+const script=document.createElement('script');
+const file=name=>'Build/Web.'+name+'?v=110';
+script.src=file('loader.js');script.onerror=fail;
+function maxScale(){return Math.min(window.devicePixelRatio||1,mobile?2:1.5,(mobile?1560:2160)/Math.max(innerWidth,innerHeight))}
+script.onload=async()=>{
+ try{
+ const game=await createUnityInstance(canvas,{companyName:'cksgu',productName:'MartRally',productVersion:'1.1.0',dataUrl:file('data.unityweb'),frameworkUrl:file('framework.js.unityweb'),codeUrl:file('wasm.unityweb'),devicePixelRatio:maxScale(),streamingAssetsUrl:'StreamingAssets',showBanner:(t,k)=>k==='error'?fail(t):console.warn(t)},p=>{
+ bar.value=p;el('status').textContent=(mobile?'가로 화면에서 즐기세요':'W 가속 · A D 조향 · Shift 드리프트')+'   '+Math.round(p*100)+'%';
+ });
+ loader.hidden=true;document.querySelector('nav').hidden=false;canvas.focus();
+ let n=0,last=performance.now(),scale=maxScale(),stable=0;
+ function tick(now){
+  ++n;
+  if(now-last>2800){
+   let fps=n*1000/(now-last),cap=maxScale();
+   stable=fps>55?stable+1:0;
+   if(fps<37&&!document.hidden)scale-=.2;
+   if(stable>=3){scale+=.1;stable=0}
+   scale=Math.min(cap,Math.max(Math.min(1,cap),scale));game.Module.devicePixelRatio=scale;n=0;last=now;
+  }
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+ }catch(e){fail(e)}
+};
+document.body.appendChild(script);
+</script></body></html>
